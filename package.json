@@ -1,0 +1,26 @@
+{
+  "name": "tofu-ski-jump",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test verify/physics.test.mjs",
+    "check": "node verify/play.mjs && node verify/play.mjs --mobile",
+    "check:all": "npm run build && npm test && npm run check && node build.mjs --test && node verify/finish.mjs && node verify/sound.mjs",
+    "preview": "node build.mjs --test && node verify/preview.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "6.0.1",
+    "@fontsource/noto-sans-jp": "6.0.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "prettier": "3.5.3",
+    "sharp": "0.33.5",
+    "subset-font": "2.10.0",
+    "three": "0.181.2"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0"
+  }
+}

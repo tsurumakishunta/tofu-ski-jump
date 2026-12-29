@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091426">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230a1b35'/%3E%3Cpath fill='%23fffdf4' d='M8 16l19-8 9 2-18 9zM8 18l9 3 4 13-9-3z'/%3E%3Cpath fill='%23ece3cf' d='m19 21 18-9 3 13-17 9z'/%3E%3Cpath fill='none' stroke='%23ff4622' stroke-width='3' stroke-linecap='round' d='M6 40l32-11q5-2 5-6'/%3E%3C/svg%3E">
+<title>豆腐スキージャンプ</title>
+<meta name="description" content="絹ごし豆腐でスキージャンプ。八つの角を守り抜き、巨大な味噌汁のど真ん中に着水しよう。PCとスマホで遊べる3Dミニゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="豆腐スキージャンプ">
+<meta property="og:description" content="八つの角を守り抜き、巨大な味噌汁へ飛び込め。">
+<meta property="og:url" content="https://tsurumakishunta.github.io/tofu-ski-jump/">
+<meta property="og:image" content="https://tsurumakishunta.github.io/tofu-ski-jump/preview.jpg">
+<meta property="og:image:width" content="1366">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="雪山を背景に、赤いスキー板に乗った絹ごし豆腐がジャンプ台から飛び出す様子">
+<meta name="twitter:card" content="summary_large_image">
+<style>__STYLE__</style>
+</head>
+<body data-page="home">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs"><defs>
+<symbol id="soundOn" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="soundOff" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.6 0 1 1 4.8 1.8Q12 12 12 13.1m0 3v.1"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .7 6M4 4v6h6"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6.5 3h11v4c0 10-11 10-11 0zM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 3v6m-4 0h8"/></symbol>
+</defs></svg>
+<div class="stage" id="stage">
+  <img id="alps" src="__ALPS__" alt="" draggable="false">
+</div>
+<canvas id="world"></canvas>
+<div class="grade"></div>
+<header>
+ <div class="record"><svg><use href="#cup"/></svg><span>BEST SCORE</span><b id="best">—</b></div>
+ <div id="stats"><span id="speed">0</span> <small id="speedUnit">km/h</small></div>
+ <div class="actions">
+  <button id="sound" class="round" aria-label="音を消す"><svg><use href="#soundOn"/></svg></button>
+  <button id="fullscreen" class="round" aria-label="全画面"><svg><use href="#expand"/></svg></button>
+  <button id="pauseBtn" class="round" aria-label="一時停止"><svg><use href="#pause"/></svg></button>
+ </div>
+</header>
+<main id="home" class="left">
+ <div class="overline"><b>TOFU SKI JUMP</b></div>
+ <h1><span>豆腐</span><small aria-hidden="true">絹ごし</small><strong>スキージャンプ</strong></h1>
+ <p class="pitch">八つの角を守り抜き、巨大な味噌汁へ飛び込め。</p>
+ <div class="buttons">
+  <button id="start" class="primary"><svg><use href="#play"/></svg>スタート</button>
+  <button id="how" class="minor"><svg><use href="#book"/></svg>遊び方</button>
+ </div>
+</main>
+<section id="game" aria-label="競技中">
+ <div class="topHint" id="phase"></div>
+ <div class="meter" id="jump">
+  <div class="readout"><span id="jumpText"></span><b><span id="marker"></span> m</b></div>
+  <div class="track"><div class="zone"></div><div class="pin" id="jumpPin"></div></div>
+ </div>
+ <div id="air">
+  <button id="noseDown" aria-label="先端を下げる">◀ <span>下げる</span></button>
+  <div class="levelGauge"><span id="pitch">0°</span><div id="tilt"></div><strong id="advice"></strong></div>
+  <button id="noseUp" aria-label="先端を上げる"><span>上げる</span> ▶</button>
+ </div>
+ <div id="moment"></div>
+</section>
+<section id="result" class="left" aria-live="polite">
+ <div class="overline"><b>RESULT</b><i></i><em id="rankLabel">RANK S</em></div>
+ <h2 id="headline"></h2>
+ <div class="outcome"><small id="caption"></small><strong id="stat"></strong><span id="unit"></span></div>
+ <p id="detail"></p>
+ <div id="total">SCORE <strong id="points"></strong><b id="newBest">NEW RECORD</b></div>
+ <div class="buttons">
+  <button class="primary" id="retry"><svg><use href="#again"/></svg>もう一度</button>
+  <button class="minor" id="menu"><svg><use href="#back"/></svg>タイトルへ</button>
+ </div>
+</section>
+<dialog id="dialog">
+ <button class="round" id="close" aria-label="閉じる"><svg><use href="#cross"/></svg></button>
+ <div class="overline"><b id="dialogKicker">HOW TO PLAY</b></div>
+ <h2 id="dialogTitle">遊び方</h2>
+ <div id="info"></div>
+ <div class="buttons">
+  <button id="continue" class="primary"></button>
+  <button id="restart" class="minor">やり直す</button>
+  <button id="quit" class="minor">タイトルへ</button>
+ </div>
+</dialog>
+<div id="loading"><b>豆腐スキージャンプ</b><span id="loadText">LOADING</span></div>
+<script>__BUNDLE__</script>
+</body></html>
