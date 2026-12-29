@@ -17,7 +17,7 @@ PCでもスマホでも、WebGL 2 対応のブラウザで遊べます。
 
 ## オフラインで遊ぶ
 
-[ゲーム本体をダウンロード](https://github.com/tsurumakishunta/tofu-ski-jump/raw/refs/heads/main/docs/index.html)して、Chrome や Edge などで開いてください。画像、効果音、フォントはすべて HTML に入っています。リポジトリを丸ごとダウンロードした場合は、Windows の「ゲームを起動.cmd」からも起動できます。
+[ZIPをダウンロード](https://github.com/tsurumakishunta/tofu-ski-jump/archive/refs/heads/main.zip)して展開し、`docs/index.html` を Chrome や Edge などで開いてください。画像、効果音、フォントはすべてこのファイルに入っています。Windows では「ゲームを起動.cmd」からも起動できます。
 
 自己ベストはブラウザに保存されます。公開版とローカル版の記録は別々です。
 
